@@ -1,0 +1,32 @@
+---
+import { site } from '../site';
+const nav = [
+  { href: '/work/', label: 'Projects' },
+  { href: '/designs/', label: 'Designs' },
+  { href: '/gallery/', label: 'Gallery' },
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label="Yutaka Ozeki, home">Yutaka Ozeki{site.nameJa && <span>{site.nameJa}</span>}</a>
+    <nav aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+      ))}
+      <a class="btn btn-lime" href="/about/" aria-current={path.startsWith('/about/') ? 'page' : undefined}>About me</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 24px; padding-bottom: 20px; }
+  .logo { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; text-decoration: none; display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+  .logo span { font-family: var(--font-body); font-size: .8rem; color: var(--ink-2); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem clamp(.9rem, 2vw, 1.25rem); }
+  nav > a:not(.btn) { text-decoration: none; font-size: 1rem; }
+  nav > a:not(.btn):hover, nav > a:not(.btn)[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 6px; }
+  @media (max-width: 560px) {
+    .bar { flex-direction: column; align-items: flex-start; }
+    .logo span { display: none; }
+  }
+</style>

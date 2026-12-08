@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="About me" description="About Yutaka (Taka) Ozeki: designer and analyst, bilingual in Japanese and English.">
+  <section class="wrap about">
+    <div class="text">
+      <h1>About me</h1>
+      <!-- TODO(Taka): review and rewrite this in your own voice. Drafted from the old About page + resume. -->
+      <p>Hello! My name is Yutaka (Taka). I studied Design at UC Davis, with a minor in Technology Management. My first work was UX and graphic design: app concepts, school and startup websites, and a lot of flyers for the Japanese Language &amp; Culture Connection club.</p>
+      <p>After graduating I moved into IT at DISCO HI-TEC America. There I started building the tools I wished existed, like an on-call scheduling and payroll app and spreadsheet automations. That's what pulled me toward data.</p>
+      <p>Now I'm doing an MS in Business Analytics at Fordham's Gabelli School (graduating December 2027), working in Python, SQL, and Tableau. I still design. Now I also measure whether it worked.</p>
+      <p>I'm bilingual in Japanese and English. My inspiration to pursue design came from the works of <a href="https://www.teamlab.art/" target="_blank" rel="noopener">teamLab</a> and the artist <a href="https://www.yuumeiart.com/" target="_blank" rel="noopener">Yuumei</a>. I have a strong passion for photography and often spend my free time exploring new areas with a camera in hand.</p>
+      <p class="skills"><strong>Design:</strong> Figma, Adobe XD, Illustrator, Photoshop, InDesign<br />
+        <strong>Build:</strong> PHP, JavaScript, SQL (PostgreSQL), VBA<br />
+        <strong>Data:</strong> Python (pandas), Tableau, Excel</p>
+      <p><a class="btn btn-lime" href={`mailto:${site.email}`}>Get in touch</a></p>
+    </div>
+    <img class="photo" src="/images/portrait.jpg" alt="Taka crouching with a small camera, on film" />
+  </section>
+</Base>
+<style>
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; padding-top: 20px; }
+  .text { padding-top: 50px; }
+  h1 { color: var(--lime); font-size: clamp(2.8rem, 5vw, 4rem); margin-bottom: .4em; }
+  p { margin: 0 0 1em; }
+  .text a:not(.btn) { text-decoration: underline; }
+  .skills { line-height: 1.9; }
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 800px) {
+    .about { grid-template-columns: 1fr; gap: 30px; }
+    .photo { order: -1; }
+    .text { padding-top: 0; }
+  }
+</style>

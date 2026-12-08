@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+// Photo list: src/data/gallery.json (editable in Pages CMS). Files: public/gallery/.
+import photos from '../data/gallery.json';
+---
+<Base title="Gallery" description="Photography by Yutaka Ozeki.">
+  <div class="wrap">
+    <section class="panel gallery">
+      <h1 class="sr-only">Gallery</h1>
+      <div class="masonry">
+        {photos.map((p) => <img src={p.image} alt={p.alt} loading="lazy" />)}
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .gallery { padding: 40px; }
+  .masonry { columns: 3 320px; column-gap: 4px; }
+  .masonry img { width: 100%; margin-bottom: 4px; break-inside: avoid; }
+  @media (max-width: 600px) { .gallery { padding: 12px; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getWork } from '../../lib/work';
+const work = await getWork();
+---
+<Base title="Projects" description="UX/UI, branding, and web design projects by Yutaka Ozeki.">
+  <section class="wrap list">
+    <h1 class="sr-only">Projects</h1>
+    {work.map((entry) => <WorkCard entry={entry} />)}
+  </section>
+</Base>
+<style>
+  .list { padding-left: 100px; padding-right: 100px; padding-top: 60px; }
+  @media (max-width: 1000px) { .list { padding-left: var(--gutter); padding-right: var(--gutter); } }
+</style>

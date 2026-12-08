@@ -1,0 +1,127 @@
+# Pages CMS config (https://pagescms.org/docs/configuration/)
+# Edit content at https://app.pagescms.org. Every save is a commit to GitHub,
+# which re-deploys the site in ~2 minutes. Fields here mirror src/content.config.ts:
+# if you add a field there, add it here too.
+
+media:
+  - name: work
+    label: Case study images
+    input: public/work
+    output: /work
+    categories: [image]
+    rename: safe
+    maxsize: 3MB
+  - name: gallery
+    label: Gallery photos
+    input: public/gallery
+    output: /gallery
+    categories: [image]
+    rename: safe
+    maxsize: 3MB
+  - name: images
+    label: Site images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 3MB
+
+content:
+  - name: work
+    label: Projects (case studies)
+    type: collection
+    path: src/content/work
+    exclude: [_template.md]
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, category, year, draft]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, type: string, required: true }
+      - name: summary
+        type: text
+        required: true
+        description: One sentence. What, for whom, and the result.
+        options: { maxlength: 200 }
+      - name: category
+        type: select
+        required: true
+        options: { values: [UX/UI, Branding, Data & Analytics, Internal Tools, Web] }
+      - name: year
+        type: string
+        required: true
+        description: e.g. 2021 or 2021–2022
+      - { name: role, type: string, required: true }
+      - { name: team, type: string, description: e.g. Solo or 4 students }
+      - { name: timeline, type: string, description: e.g. 10-week course }
+      - { name: context, type: string, description: Class, company, or client }
+      - { name: eyebrow, type: string, description: Small colored line above the title. Falls back to context. }
+      - { name: tools, type: string, list: true }
+      - name: outcomes
+        type: string
+        list: { max: 4 }
+        description: 2–4 short, concrete results. Only real numbers.
+      - name: cover
+        type: image
+        description: Big image at the top of the case study.
+        options: { media: work }
+      - { name: coverAlt, label: Cover alt text, type: string, description: Describe the cover image for screen readers. }
+      - name: thumb
+        type: image
+        description: Image on the Projects list. Falls back to the cover.
+        options: { media: work }
+      - name: theme
+        type: select
+        default: green
+        options: { values: [purple, blue, orange, green] }
+      - name: links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: href, label: URL, type: string, required: true, pattern: '^https?://.+' }
+      - { name: featured, type: boolean, default: false }
+      - { name: order, type: number, default: 100, description: Lower numbers show first. }
+      - { name: draft, type: boolean, default: true, description: Drafts are hidden on the live site. }
+      - { name: confidential, type: boolean, default: false, description: Employer work. Shows the anonymized-content notice. }
+      - name: body
+        label: Case study
+        type: code
+        description: 'Markdown. Sections: Problem → My role → Process → Outcome → What I''d do differently. Images: `![alt text](/work/slug/file.png)`'
+        options: { format: markdown }
+
+  - name: designs
+    label: Designs
+    type: file
+    path: src/content/designs/designs.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+        description: Unique, lowercase with dashes, e.g. daruma-tote
+        pattern: '^[a-z0-9-]+$'
+      - { name: title, type: string, required: true }
+      - { name: description, type: text, required: true }
+      - name: image
+        type: image
+        required: true
+        options: { media: work, path: public/work/designs }
+      - { name: year, type: string }
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: src/data/gallery.json
+    list: true
+    fields:
+      - name: image
+        type: image
+        required: true
+        description: Keep photos under ~1600px wide.
+        options: { media: gallery }
+      - { name: alt, label: Alt text, type: string, required: true, description: What's in the photo, for screen readers. }

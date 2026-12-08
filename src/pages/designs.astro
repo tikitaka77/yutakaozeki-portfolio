@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const designs = await getCollection('designs');
+---
+<Base title="Designs" description="Graphic design by Yutaka Ozeki: flyers, apparel, and event pieces.">
+  <h1 class="sr-only">Designs</h1>
+  <section class="wrap grid grid-4">
+    {designs.map(({ data }) => (
+      <figure class="piece">
+        <img src={data.image} alt={data.title} loading="lazy" />
+        <figcaption>
+          <h2>{data.title}</h2>
+          <p>{data.description}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </section>
+</Base>
+<style>
+  .grid-4 { gap: 40px; padding-top: 10px; }
+  .piece { margin: 0; }
+  .piece img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; }
+  h2 { font-size: 1.6rem; margin: 1.1rem 0 .7rem; }
+  p { margin: 0; }
+</style>

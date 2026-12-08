@@ -1,0 +1,110 @@
+---
+import Base from './Base.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'> }
+const { entry, next } = Astro.props;
+const d = entry.data;
+
+// Theme colors taken from the original WordPress case study pages.
+const themes = {
+  purple: { c: '#3f1e95', tint: '#e9e0ff' },
+  blue:   { c: '#1e4a95', tint: '#e4f6ff' },
+  orange: { c: '#c75a2c', tint: '#ffe7d6' }, // original #ed8254, darkened for readable text
+  green:  { c: '#21826a', tint: '#d8f3ee' },
+};
+const t = themes[d.theme];
+
+const facts = [
+  ['Role', d.role],
+  ['Team', d.team],
+  ['Timeline', d.timeline],
+  ['Year', d.year],
+  ['Tools', d.tools.join(', ')],
+].filter(([, v]) => v) as [string, string][];
+// LinkedIn and some other sites can't show WebP share previews, so fall back to the default image.
+const shareImage = d.cover?.endsWith('.webp') ? undefined : d.cover;
+---
+<Base title={d.title} description={d.summary} image={shareImage}>
+  <div class="wrap">
+    <article class="panel cs" style={`--c:${t.c};--tint:${t.tint}`}>
+      <header class="inner">
+        <p class="eyebrow">{d.eyebrow ?? d.context ?? d.category}</p>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+      </header>
+
+      {d.cover && <img class="cover" src={d.cover} alt={d.coverAlt ?? ''} />}
+
+      <div class="inner">
+        {d.links.length > 0 && (
+          <p class="links">{d.links.map((l) => <a class="btn btn-outline" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>
+        )}
+
+        <dl class="facts">
+          {facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+
+        {d.outcomes.length > 0 && (
+          <ul class="outcomes">{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+        )}
+
+        {d.confidential && (
+          <p class="notice">This was built for an employer. Names, data, and screens are recreated or anonymized, and no proprietary code is shown.</p>
+        )}
+
+        <div class="prose"><slot /></div>
+
+        <nav class="bottom" aria-label="More projects">
+          <a href="/work/" class="btn btn-outline">← All projects</a>
+          {next && <a href={`/work/${next.id}/`} class="next">Next: {next.data.title} →</a>}
+        </nav>
+      </div>
+    </article>
+  </div>
+</Base>
+<style>
+  .cs { padding: 60px 0 70px; }
+  .inner { padding: 0 80px; }
+  .eyebrow { color: var(--c); font-size: 1.1rem; margin: 0 0 1rem; }
+  h1 { color: var(--c); font-size: clamp(2.6rem, 5vw, 3.75rem); margin: 0 0 1rem; }
+  .lede { font-size: 1.2rem; max-width: 60ch; margin: 0; }
+  .cover { display: block; width: calc(100% - 160px); max-height: 600px; object-fit: contain; margin: 40px auto; }
+  .btn-outline { color: var(--c); border-color: var(--c); }
+  .btn-outline:hover { background: var(--c); color: #fff; filter: none; }
+  .links { display: flex; gap: .75rem; flex-wrap: wrap; margin: 0 0 30px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem 2rem; margin: 0; padding: 24px 0; border-top: 1px solid var(--card-ink); border-bottom: 1px solid var(--card-ink); }
+  .facts dt { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--c); font-size: 1rem; }
+  .facts dd { margin: .25rem 0 0; font-size: 1rem; }
+  .outcomes { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .outcomes li { padding: 1rem 1.2rem; background: var(--tint); color: var(--c); border-radius: 10px; font-weight: 600; }
+  .notice { font-size: .95rem; border-left: 3px solid var(--c); padding-left: 1rem; margin: 30px 0 0; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--card-ink); }
+  .next { color: var(--c); font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; text-decoration: none; }
+  .next:hover { text-decoration: underline; }
+
+  /* Markdown body. :global() because the content comes from the .md file. */
+  .prose { font-size: 1.1rem; }
+  .prose :global(h2) { color: var(--c); text-transform: uppercase; font-size: clamp(2rem, 3.5vw, 2.6rem); margin: 2em 0 .6em; padding-top: 1.2em; border-top: 1px solid var(--card-ink); }
+  .prose :global(h2:first-child) { margin-top: 1.2em; }
+  .prose :global(h3) { color: var(--c); font-size: 1.7rem; margin: 1.6em 0 .5em; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1em; max-width: 75ch; }
+  .prose :global(li) { margin-bottom: .35em; }
+  .prose :global(strong) { font-weight: 700; }
+  .prose :global(a) { color: var(--c); }
+  .prose :global(blockquote) { margin: 1.5em 0; padding: 1.5rem 2rem; background: var(--tint); color: var(--c); border-radius: 10px; font-size: 1.3rem; }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(img) { margin: 2em 0; max-height: 900px; width: auto; }
+  .prose :global(figcaption) { font-size: .9rem; color: #555; margin-top: .6em; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.5em 0; }
+  .prose :global(th) { background: var(--tint); color: var(--c); font-family: var(--font-display); font-size: 1.1rem; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: .7em .8em; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .prose :global(code) { font-family: var(--font-mono); font-size: .88em; background: var(--tint); padding: .1em .35em; border-radius: 4px; }
+  .prose :global(pre) { background: #f4f4f4; padding: 1rem; border-radius: 10px; overflow-x: auto; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--card-ink); margin: 3em 0; }
+
+  @media (max-width: 800px) {
+    .cs { padding: 36px 0 44px; }
+    .inner { padding: 0 24px; }
+    .cover { width: calc(100% - 48px); }
+  }
+</style>

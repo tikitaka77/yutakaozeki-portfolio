@@ -1,0 +1,10 @@
+[
+  { "id": "shonen-nugget", "title": "Shonen × Nugget", "description": "Social media flyer for Shonen Crème Soda.", "image": "/work/designs/shonen-nuggets.jpg" },
+  { "id": "shonen-trivia", "title": "Shonen trivia night", "description": "Social media flyer for Shonen Crème Soda.", "image": "/work/designs/trivia.png" },
+  { "id": "daruma", "title": "Daruma", "description": "Club T-shirt based on 七転び八起き, \"fall seven times, get up eight.\"", "image": "/work/designs/daruma.png" },
+  { "id": "daruma-tote", "title": "Daruma tote bag", "description": "Club tote bag extending the Daruma design.", "image": "/work/designs/daruma-tote.png" },
+  { "id": "mext-flyer", "title": "MEXT Scholarship talk", "description": "Guest speaker flyer, an experiment with shape.", "image": "/work/designs/mext.png" },
+  { "id": "tomodachi-time", "title": "Tomodachi Time", "description": "Flyer for the club's conversation hours.", "image": "/work/designs/tomodachi.png" },
+  { "id": "pumpkin-squid-game", "title": "Pumpkin carving × Squid Game", "description": "Event flyer riffing on the Squid Game aesthetic.", "image": "/work/designs/pumpkin.png", "year": "2021" },
+  { "id": "fujin-raijin-shirt", "title": "Wind & Thunder gods T-shirt", "description": "Club T-shirt contest entry inspired by Fūjin and Raijin.", "image": "/work/designs/fujin-raijin.png" }
+]
