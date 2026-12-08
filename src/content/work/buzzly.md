@@ -25,7 +25,7 @@ links:
     href: https://issuu.com/yutakaozeki7/docs/yutakao-graphicstandard
 featured: true
 order: 30
-draft: true
+draft: false
 confidential: false
 ---
 ## The problem
