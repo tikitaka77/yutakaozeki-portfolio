@@ -1,13 +1,17 @@
 ---
 title: Buzzly, edible insect branding
-summary: Brand identity and biomimicry-inspired packaging that makes insect protein bars feel approachable instead of off-putting.
+summary: >-
+  Brand identity and biomimicry-inspired packaging that makes insect protein
+  bars feel approachable.
 category: Branding
-year: "2021"   # TODO(Taka): confirm (sketch scan is dated Dec 2021)
+year: "2021"
 role: Brand & packaging designer
-team: Solo   # TODO(Taka): the old page said "we" in places. Confirm what was individual.
-timeline: 10-week course   # TODO(Taka): confirm
+team: Solo
+timeline: 10-week course
 context: "UC Davis, DES 116 (Visual Communication: Graphic Design)"
-tools: [Adobe Illustrator, Adobe InDesign]   # TODO(Taka): confirm
+tools:
+  - Adobe Illustrator
+  - Adobe InDesign
 outcomes:
   - Logo, graphic standards guide, and packaging system
   - Folding packaging inspired by ladybug wings
@@ -17,11 +21,13 @@ coverAlt: Buzzly protein bar packaging
 thumb: /work/buzzly/thumb.png
 theme: orange
 links:
-  - { label: Graphic standards guide (Issuu), href: "https://issuu.com/yutakaozeki7/docs/yutakao-graphicstandard" }
+  - label: Graphic standards guide (Issuu)
+    href: https://issuu.com/yutakaozeki7/docs/yutakao-graphicstandard
 featured: true
 order: 30
+draft: true
+confidential: false
 ---
-
 ## The problem
 
 Black soldier fly protein is healthier and produces far fewer emissions than most animal protein. But in Western markets, **people are disgusted by it,** and most brands make it worse by putting literal bugs on the package.
