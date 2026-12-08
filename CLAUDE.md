@@ -26,7 +26,7 @@ Replaces an old WordPress.com site. Domain registered at Porkbun.
 | Graphic design grid | `src/content/designs/designs.json` + `public/work/designs/` |
 | Photo gallery | `src/data/gallery.json` (list of photos) + `public/gallery/` |
 | Homepage / site images | `src/pages/index.astro` + `public/images/` |
-| Name, email, links | `src/site.ts` |
+| Name and links (no email on the site, by choice) | `src/site.ts` |
 | Page layout for a case study | `src/layouts/CaseStudy.astro` |
 | Old WordPress URL redirects | `astro.config.mjs` → `redirects` |
 | Pages CMS config | `.pages.yml` (keep fields in sync with `src/content.config.ts`) |
@@ -40,6 +40,11 @@ Replaces an old WordPress.com site. Domain registered at Porkbun.
 6. `draft: true` until Taka approves. Unresolved gaps are `<!-- TODO(Taka): question -->` comments, so they never render.
 7. **Employer work** (`confidential: true`): no real names, screenshots of real data, internal URLs, or proprietary code. Recreate UI with fake data. Describe architecture at a high level.
 8. Optimize images before adding: max ~2000px wide, JPG for photos, PNG/WebP for UI. On macOS, `sips -Z 2000 file.png`.
+
+## Privacy (the GitHub repo is PUBLIC)
+- Everything committed is readable by anyone, including history. `draft: true` hides a page on the site, **not** in the repo.
+- Unfinished employer drafts, notes with real names/data, raw screenshots → `private/` (gitignored, local only). Move into `src/content/work/` only once sanitized.
+- Never commit secrets, tokens, or login info. No email address on the site (Taka's choice).
 
 ## Workflow
 - To add a project, use `/new-case-study`. To improve one, use `/improve-case-study <slug>`.

@@ -2,7 +2,7 @@
 
 ## 1. Before launch (must do)
 - [x] Run `scripts/pull-wordpress-images.sh` while WordPress is still live (done 2026-12-08, 56 images, resized/compressed)
-- [ ] Set your GitHub URL in `src/site.ts` (the footer link stays hidden until you do)
+- [x] ~~GitHub link~~ removed on purpose: no GitHub or email links on the site
 - [ ] Add `public/resume.pdf`, then set `resume: '/resume.pdf'` in `src/site.ts` (hidden until then)
 - [x] `public/og-default.png` share image (text-only; swap in a portrait version later if you like)
 - [ ] Rewrite `src/pages/about.astro` in your own voice

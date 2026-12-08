@@ -30,8 +30,9 @@ git push -u origin main
 
 Only after the site looks right at `https://<username>.github.io/yutakaozeki-portfolio/`. (That preview may show broken styling because it's in a subfolder. That's expected, and it's fine on the real domain.)
 
+0. **Nameservers first.** As of Dec 2026 the domain uses WordPress.com's nameservers (`ns1.wordpress.com`…), so Porkbun's DNS records are ignored. Porkbun → Domain Management → yutakaozeki.com → **Authoritative Nameservers** → switch back to Porkbun's defaults. (The domain has no email records, so nothing else breaks.)
 1. Porkbun → Domain Management → yutakaozeki.com → **DNS**.
-2. **Delete** the existing records pointing to WordPress.com (A / CNAME / ALIAS for `@` and `www`). Leave email (MX) records alone if you have any.
+2. **Delete** any existing default records for `@` and `www` (A / CNAME / ALIAS).
 3. Add:
 
 | Type | Host | Answer |

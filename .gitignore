@@ -1,7 +1,32 @@
+# Build output and dependencies
 node_modules/
 dist/
 .astro/
+
+# macOS / editor junk
 .DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# ---------- Never commit: secrets, logins, private notes ----------
+# This repo is PUBLIC. Anything not listed here can be read by anyone.
+
+# Your private folder: notes, unfinished employer drafts, raw files, resumes in progress.
+# It stays on your computer only. Move a draft into src/content/work/ once it's safe to publish.
+private/
+
+# Environment files and credentials
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+*.token
+
+# Claude Code: your personal settings (shared commands in .claude/commands/ are fine)
+.claude/settings.local.json
+CLAUDE.local.md
